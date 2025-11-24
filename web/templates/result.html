@@ -1,0 +1,190 @@
+<!doctype html>
+<html>
+<head>
+    <title>Prediction Result - Brain Tumor MRI Classifier</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            padding: 2rem 1rem;
+        }
+        .result-container {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .title {
+            color: white;
+            font-weight: 700;
+            font-size: 2rem;
+            text-align: center;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        .result-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideUp 0.5s ease;
+        }
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .image-container {
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+        .mri-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border: 4px solid #f0f0f0;
+        }
+        .result-section {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .result-label {
+            font-size: 0.9rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+        .result-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 0;
+        }
+        .confidence-bar {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 30px;
+            overflow: hidden;
+            margin-top: 1rem;
+            position: relative;
+        }
+        .confidence-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 10px;
+            color: white;
+            font-weight: 600;
+            transition: width 1.5s ease-in-out;
+            width: 0;
+        }
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+        .btn-home {
+            flex: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 1rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 12px;
+            color: white;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+        .btn-home:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+            color: white;
+        }
+        .icon-result {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .success-icon {
+            color: #10b981;
+        }
+    </style>
+</head>
+
+<body>
+<div class="result-container">
+    <h1 class="title">
+        <i class="fas fa-chart-line"></i> Analysis Complete
+    </h1>
+
+    <div class="result-card">
+        <div class="text-center">
+            <div class="icon-result success-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+        </div>
+
+        <div class="image-container">
+            <img src="{{ image_url }}" class="mri-image" alt="MRI Scan">
+        </div>
+        
+        <div class="result-section">
+            <div class="result-label">
+                <i class="fas fa-stethoscope"></i> Diagnosis
+            </div>
+            <h2 class="result-value">{{ label }}</h2>
+        </div>
+
+        <div class="result-section">
+            <div class="result-label">
+                <i class="fas fa-percentage"></i> Confidence Level
+            </div>
+            <h3 class="result-value" style="font-size: 1.5rem;">{{ confidence }}%</h3>
+            <div class="confidence-bar">
+                <div class="confidence-fill" data-confidence="{{ confidence }}">
+                    {{ confidence }}%
+                </div>
+            </div>
+        </div>
+
+        <div class="action-buttons">
+            <a href="/" class="btn-home">
+                <i class="fas fa-redo"></i> Analyze Another Scan
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Animate confidence bar on load
+    window.addEventListener('load', function() {
+        const confidenceFill = document.querySelector('.confidence-fill');
+        const confidence = confidenceFill.getAttribute('data-confidence');
+        const width = confidence + '%';
+        
+        // Animate from 0 to actual confidence value
+        setTimeout(() => {
+            confidenceFill.style.width = width;
+        }, 200);
+    });
+</script>
+</body>
+</html>
